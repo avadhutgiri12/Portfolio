@@ -22,7 +22,7 @@ export default function WorkStack() {
     const dims = gsap.utils.toArray<HTMLElement>(".scard-dim", el);
     const counter = el.querySelector(".stack-count b");
     const ctx = gsap.context(() => {
-      gsap.set(cards.slice(1), { yPercent: 112 });
+      gsap.set(cards.slice(1), { yPercent: 150 });
       const tl = gsap.timeline({
         defaults: { ease: "none" },
         scrollTrigger: {

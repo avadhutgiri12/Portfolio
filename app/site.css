@@ -703,7 +703,7 @@ body,
   .hero {
     min-height: 600px;
   }
-  .hero-top .mk:last-child {
+  .hero-top > span:last-child {
     display: none;
   }
   .hero-foot {
@@ -912,7 +912,7 @@ body,
   }
   .scard {
     grid-template-columns: 1fr;
-    grid-template-rows: minmax(0, 0.9fr) auto;
+    grid-template-rows: minmax(0, 1fr) auto;
   }
   .scard-media {
     order: -1;
