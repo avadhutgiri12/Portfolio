@@ -739,7 +739,7 @@ export function createRideScene(canvas: HTMLCanvasElement, opts: RideOptions = {
 
   // pointer parallax (smoothed)
   const ptr = { x: 0, y: 0, cx: 0, cy: 0 };
-  let clock = opts.reduced ? 7.5 : 0;
+  let clock = opts.reduced ? 7.5 : performance.now() / 1000;
   let running = false;
   let raf = 0;
   let last = 0;
@@ -775,7 +775,11 @@ export function createRideScene(canvas: HTMLCanvasElement, opts: RideOptions = {
     const now = performance.now();
     const dt = Math.min((now - last) / 1000, 0.1);
     last = now;
-    clock += dt;
+    // time since the page opened: the ride (and the km counter) keeps going
+    // while you read, and any frame is a pure function of the page clock
+    clock = now / 1000;
+    // frame-stepped capture can fast-forward without drawing
+    if ((window as unknown as { __pfSkipRender?: boolean }).__pfSkipRender) return;
     const k = Math.min(1, dt * 2.5);
     ptr.cx += (ptr.x - ptr.cx) * k;
     ptr.cy += (ptr.y - ptr.cy) * k;
