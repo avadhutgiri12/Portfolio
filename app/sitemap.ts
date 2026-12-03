@@ -1,13 +1,5 @@
 import { MetadataRoute } from "next";
-import { PROJECT_DATA } from "@/data/ProjectData";
-
-function createSlug(title: string): string {
-  return title
-    .trim()
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "");
-}
+import { CASE_STUDIES } from "@/data/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const siteUrl = "https://avadhutgiri.in";
@@ -25,12 +17,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: new Date(),
       changeFrequency: "weekly" as const,
       priority: 0.8,
-    },
-    {
-      url: `${siteUrl}/about`,
-      lastModified: new Date(),
-      changeFrequency: "monthly" as const,
-      priority: 0.6,
     },
     {
       url: `${siteUrl}/services`,
@@ -71,8 +57,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
 
   // Dynamic project pages
-  const projectPages = PROJECT_DATA.map((project) => ({
-    url: `${siteUrl}/work/${createSlug(project.title)}`,
+  const projectPages = CASE_STUDIES.map((project) => ({
+    url: `${siteUrl}/work/${project.slug}`,
     lastModified: new Date(),
     changeFrequency: "monthly" as const,
     priority: 0.7,
