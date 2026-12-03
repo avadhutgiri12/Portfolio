@@ -759,15 +759,24 @@ body,
   letter-spacing: -0.02em;
   margin: 0;
 }
-.about-bike {
+.about-photo {
   position: relative;
+  margin: 0;
 }
-.about-bike svg {
+.about-photo-media {
+  overflow: hidden;
+  border-radius: 14px;
+  aspect-ratio: 4 / 5;
+  background: #e9e1d2;
+}
+.about-photo-media img {
   width: 100%;
-  height: auto;
-  overflow: visible;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
 }
-.about-bike figcaption {
+.about-photo figcaption {
   margin-top: 14px;
   display: flex;
   justify-content: space-between;
@@ -802,8 +811,8 @@ body,
   .about-grid {
     grid-template-columns: 1fr;
   }
-  .about-bike {
-    max-width: 560px;
+  .about-photo {
+    max-width: 480px;
   }
   .fact-row {
     grid-template-columns: 44px 1fr;

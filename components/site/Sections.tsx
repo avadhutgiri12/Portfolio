@@ -2,7 +2,6 @@ import Image from "next/image";
 import Link from "next/link";
 import Split from "./Split";
 import ScrubText from "./ScrubText";
-import BikeDrawing from "./BikeDrawing";
 import { Arrow, Btn } from "./Icons";
 import { ABOUT, ALSO_SHIPPED, SERVICES } from "@/data/site";
 
@@ -29,10 +28,18 @@ export function About() {
         </p>
         <div className="about-grid mt-m">
           <ScrubText text={ABOUT.statement} className="about-statement" />
-          <figure className="about-bike">
-            <BikeDrawing />
+          <figure className="about-photo">
+            <div className="about-photo-media" data-clip="">
+              <Image
+                src="/about-img.webp"
+                alt="Portrait of Avadhut Giri"
+                width={1148}
+                height={1368}
+                sizes="(max-width: 900px) 90vw, 40vw"
+              />
+            </div>
             <figcaption className="mk">
-              <span>Fig. 01 — Keep moving</span>
+              <span>Fig. 01 — Avadhut Giri</span>
               <span>Udgir, IN</span>
             </figcaption>
           </figure>
