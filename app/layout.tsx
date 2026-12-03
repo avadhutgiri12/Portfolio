@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
-import { Bebas_Neue, Lexend, Roboto } from "next/font/google";
-import "./globals.css";
-import "./loader.css";
+import { Bebas_Neue, JetBrains_Mono, Lexend, Roboto } from "next/font/google";
+import "./site.css";
 
 const bebasNeue = Bebas_Neue({
   variable: "--font-bebas-neue",
@@ -17,12 +16,22 @@ const xmind = Lexend({
   subsets: ["latin"],
 });
 
-// Roboto font for project names
+// Roboto is still used by the /business pages
 const roboto = Roboto({
   variable: "--font-roboto",
   weight: "400",
   subsets: ["latin"],
 });
+
+// Markers, counters and labels
+const jet = JetBrains_Mono({
+  variable: "--font-jet",
+  subsets: ["latin"],
+});
+
+// Runs before paint: skip the intro if it already played this session,
+// and only hide reveal targets when motion is allowed.
+const bootScript = `(function(){var d=document.documentElement;try{if(sessionStorage.getItem('pf-intro'))d.classList.add('intro-seen')}catch(e){}if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('reduced','intro-seen')}else{d.classList.add('js-motion')}})();`;
 
 const siteUrl = "https://avadhutgiri.in";
 const siteName = "Avadhut Giri";
@@ -103,7 +112,7 @@ export const metadata: Metadata = {
   category: "technology",
   classification: "Portfolio",
   other: {
-    "theme-color": "#080808",
+    "theme-color": "#0f0e0c",
     "color-scheme": "dark",
   },
 };
@@ -122,7 +131,8 @@ export default function RootLayout({
     image: `${siteUrl}/avatar.png`,
     sameAs: [
       "https://github.com/avadhutgiri12",
-      "https://www.linkedin.com/in/avadhutgiri181?utm_source=share_via&utm_content=profile&utm_medium=member_android",
+      "https://www.linkedin.com/in/avadhutgiri12",
+      "https://www.instagram.com/techie.addy/",
     ],
     jobTitle: "Machine Learning Engineer & Full-Stack Developer",
     worksFor: {
@@ -154,25 +164,16 @@ export default function RootLayout({
     ],
     alumniOf: {
       "@type": "EducationalOrganization",
-      name: "Computer Science",
+      name: "Chhatrapati Shivajiraje Mahavidyalaya, Udgir",
     },
     description:
       "Machine Learning Engineer & Full-Stack Developer building AI-powered applications, ML systems, and scalable web apps.",
   };
 
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined&icon_names=assignment_ind,commit,linked_camera&display=block"
-        />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="anonymous"
-        />
+        <script dangerouslySetInnerHTML={{ __html: bootScript }} />
         <link rel="icon" href="/favicon.ico" sizes="any" />
         <link rel="icon" href="/icon.svg" type="image/svg+xml" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -182,14 +183,8 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
         />
       </head>
-      <body
-        className={`${bebasNeue.variable} ${xmind.variable} ${roboto.variable}`}
-      >
-        {/* Dark background */}
-        <div className="relative bg-[#080808]">
-          {/* Page content */}
-          <main className="relative min-h-svh z-10">{children}</main>
-        </div>
+      <body className={`${bebasNeue.variable} ${xmind.variable} ${roboto.variable} ${jet.variable}`} style={{ margin: 0, background: "#0f0e0c" }}>
+        {children}
       </body>
     </html>
   );
