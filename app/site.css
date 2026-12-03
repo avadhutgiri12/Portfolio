@@ -23,10 +23,6 @@
   --c-line-ink: rgba(241, 235, 223, 0.14);
   --c-line-paper: rgba(21, 19, 15, 0.16);
 
-  --f-display: var(--font-bebas-neue), "Bebas Neue", Impact, sans-serif;
-  --f-text: var(--font-xmind), "Lexend", system-ui, sans-serif;
-  --f-mono: var(--font-jet), "JetBrains Mono", ui-monospace, monospace;
-
   --gutter: clamp(20px, 4.2vw, 64px);
   --max: 1520px;
   --radius: 26px;
@@ -44,6 +40,15 @@ html.lenis body {
 }
 .lenis.lenis-stopped {
   overflow: hidden;
+}
+
+/* font tokens live where next/font defines its variables (body), so the
+   var() references resolve */
+body,
+.site {
+  --f-display: var(--font-bebas-neue), "Bebas Neue", Impact, sans-serif;
+  --f-text: var(--font-xmind), "Lexend", system-ui, sans-serif;
+  --f-mono: var(--font-jet), "JetBrains Mono", ui-monospace, monospace;
 }
 
 /* The site wrapper carries the base styles so a stylesheet left behind by
@@ -654,8 +659,11 @@ html.lenis body {
   justify-content: space-between;
   gap: 20px;
 }
-.hero-title {
-  max-width: 11.5ch;
+.hero-title.d-xl {
+  font-size: clamp(60px, 8vw, 140px);
+  line-height: 0.86;
+  max-width: 8.2em;
+  text-wrap: balance;
   text-shadow: 0 2px 30px rgba(15, 14, 12, 0.25);
 }
 .hero-foot {
@@ -1598,10 +1606,11 @@ html.lenis body {
 .cs-media img,
 .cs-media video {
   width: 100%;
-  height: 115%;
+  height: 108%;
   object-fit: cover;
+  object-position: center top;
   position: absolute;
-  top: -7.5%;
+  top: -4%;
   left: 0;
 }
 .cs-overview {
@@ -1732,7 +1741,7 @@ html.lenis body {
   background: var(--c-accent);
   transform: scale(0);
 }
-.ex-dot span {
+.ex-dot .ex-num {
   position: relative;
 }
 .ex-label {

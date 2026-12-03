@@ -36,7 +36,7 @@ export default function Loader() {
         document.documentElement.classList.add("intro-seen");
       },
     });
-    tl.fromTo(el.querySelectorAll(".loader-name span"), { yPercent: 105 }, { yPercent: 0, duration: 0.9, ease: "expo.out", stagger: 0.035 }, 0.1)
+    tl.fromTo(el.querySelectorAll(".loader-name span"), { yPercent: 105, y: 0 }, { yPercent: 0, duration: 0.9, ease: "expo.out", stagger: 0.035 }, 0.1)
       .to(el.querySelector(".loader-bar"), { scaleX: 1, duration: 1.1, ease: "expo.inOut" }, 0.15)
       .to(n, { v: 100, duration: 1.1, ease: "expo.inOut", onUpdate: () => count && (count.textContent = String(Math.round(n.v)).padStart(3, "0")) }, 0.15)
       .add(markReady, 1.35)

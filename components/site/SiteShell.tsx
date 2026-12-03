@@ -33,6 +33,7 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
     const reduced = isReduced();
     const lenis = new Lenis({ autoRaf: false, lerp: 0.1, smoothWheel: !reduced, syncTouch: false, anchors: { offset: 0 } });
     window.__lenis = lenis;
+    Object.assign(window, { gsap, ScrollTrigger });
     lenis.on("scroll", ScrollTrigger.update);
     const tick = (time: number) => lenis.raf(time * 1000);
     gsap.ticker.add(tick);

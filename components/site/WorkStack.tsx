@@ -62,7 +62,7 @@ export default function WorkStack() {
                     <span>{p.year}</span>
                   </div>
                   <h3 className="scard-title">{p.title}</h3>
-                  <p className="scard-sub">{p.sideText}.</p>
+                  <p className="scard-sub">{p.sideText.replace(/\.$/, "")}.</p>
                   <div className="chips">
                     {p.tools.slice(0, 5).map((t) => (
                       <span className="chip" key={t}>

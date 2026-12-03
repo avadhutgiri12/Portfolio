@@ -43,7 +43,7 @@ export default function Split({
     const play = () => {
       tween = gsap.fromTo(
         words,
-        { yPercent: 112 },
+        { yPercent: 112, y: 0 },
         {
           yPercent: 0,
           duration: 1.15,

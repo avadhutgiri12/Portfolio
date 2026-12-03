@@ -268,7 +268,8 @@ function buildCyclist() {
   const jacketDark = new THREE.MeshLambertMaterial({ color: C("#d99a1e") });
   const tights = new THREE.MeshLambertMaterial({ color: C("#1b1916") });
   const skin = new THREE.MeshLambertMaterial({ color: C("#b97f58") });
-  const helmetM = new THREE.MeshLambertMaterial({ color: C("#22201c") });
+  const helmetM = new THREE.MeshLambertMaterial({ color: C("#f1ebdf") });
+  const helmetDark = new THREE.MeshLambertMaterial({ color: C("#22201c") });
   const shoe = new THREE.MeshLambertMaterial({ color: C("#e9e2d3") });
   const frame = new THREE.MeshLambertMaterial({ color: C("#efe8da") });
   const metal = new THREE.MeshLambertMaterial({ color: C("#8d8a84") });
@@ -359,7 +360,7 @@ function buildCyclist() {
   // --- rider
   const HIP = V(-0.235, 1.03);
   const SHO = V(0.19, 1.37);
-  const L_THIGH = 0.46, L_SHIN = 0.47, L_UP = 0.31, L_FORE = 0.3;
+  const L_THIGH = 0.46, L_SHIN = 0.47, L_UP = 0.33, L_FORE = 0.32;
 
   // torso: a lathe profile (smooth, tapered), squashed sideways
   const prof = [
@@ -390,19 +391,25 @@ function buildCyclist() {
   ear.position.set(-0.01, -0.005, 0.088);
   ear.scale.set(0.7, 1.1, 0.5);
   const helmet = new THREE.Mesh(new THREE.SphereGeometry(0.118, 28, 16, 0, Math.PI * 2, 0, Math.PI * 0.56), helmetM);
-  helmet.scale.set(1.28, 0.86, 1.07);
-  helmet.position.set(-0.012, 0.03, 0);
-  helmet.rotation.z = 0.12;
-  const tail = new THREE.Mesh(new THREE.ConeGeometry(0.05, 0.12, 12), helmetM);
-  tail.rotation.z = Math.PI / 2 + 0.35;
-  tail.position.set(-0.155, 0.035, 0);
-  tail.scale.set(1, 1, 0.6);
-  const stripe = new THREE.Mesh(new THREE.TorusGeometry(0.1, 0.008, 6, 30, Math.PI), jacket);
-  stripe.rotation.y = Math.PI / 2;
-  stripe.scale.set(1, 0.95, 1.3);
-  stripe.position.set(-0.01, 0.045, 0.0);
-  stripe.rotation.z = 0.0;
-  const strap = new THREE.Mesh(new THREE.TorusGeometry(0.083, 0.006, 4, 24), helmetM);
+  helmet.scale.set(1.34, 0.84, 1.08);
+  helmet.position.set(-0.018, 0.034, 0);
+  helmet.rotation.z = -0.06;
+  const tail = new THREE.Mesh(new THREE.ConeGeometry(0.045, 0.1, 14), helmetM);
+  tail.rotation.z = Math.PI / 2 - 0.25;
+  tail.position.set(-0.16, 0.05, 0);
+  tail.scale.set(1, 1, 0.7);
+  // vents: three dark slots across the shell
+  const vents = new THREE.Group();
+  for (let k = 0; k < 3; k++) {
+    const v = new THREE.Mesh(new THREE.CapsuleGeometry(0.008, 0.05, 3, 6), helmetDark);
+    v.rotation.x = Math.PI / 2;
+    v.position.set(-0.06 + k * 0.055, 0.128 - Math.abs(k - 1) * 0.012, 0.055);
+    const w = v.clone();
+    w.position.z = -0.055;
+    vents.add(v, w);
+  }
+  const stripe = vents;
+  const strap = new THREE.Mesh(new THREE.TorusGeometry(0.083, 0.006, 4, 24), helmetDark);
   strap.rotation.y = Math.PI / 2;
   strap.rotation.x = 0.0;
   strap.position.set(0.005, -0.03, 0);
@@ -481,7 +488,7 @@ function buildCyclist() {
     arms.forEach((a) => {
       const s = tmpA.set(sho.x - 0.02, sho.y - 0.02, a.z);
       const hnd = tmpB.set(0.53, 0.9, a.z * 1.12);
-      const pole = new THREE.Vector3(-0.5, -1, a.z > 0 ? 0.5 : -0.5);
+      const pole = new THREE.Vector3(-0.35, -1, a.z > 0 ? 0.7 : -0.7);
       ik(s, hnd, L_UP, L_FORE, pole, elbow);
       span(a.up, s, elbow);
       span(a.fore, elbow, hnd);
@@ -551,8 +558,8 @@ export function createRideScene(canvas: HTMLCanvasElement, opts: RideOptions = {
   scene.add(sky);
 
   // lights
-  scene.add(new THREE.HemisphereLight(C("#ffcf9e"), C("#3b2f22"), 1.6));
-  const key = new THREE.DirectionalLight(C("#ffd2a0"), 2.0);
+  scene.add(new THREE.HemisphereLight(C("#ffcf9e"), C("#2e241a"), 1.15));
+  const key = new THREE.DirectionalLight(C("#ffd9b0"), 2.6);
   key.position.set(-4, 5, 7);
   scene.add(key);
   const rim = new THREE.DirectionalLight(C("#ff9550"), 2.6);
@@ -680,7 +687,7 @@ export function createRideScene(canvas: HTMLCanvasElement, opts: RideOptions = {
       off[i * 4 + 1] = z;
       off[i * 4 + 2] = W;
       off[i * 4 + 3] = r() * 6.28;
-      par[i * 4] = (0.32 + r() * 0.42) * (1 + far * 0.6) * (Math.abs(z) < 0.7 ? 0.6 : 1);
+      par[i * 4] = (0.32 + r() * 0.42) * (1 + far * 0.6) * (Math.abs(z) < 0.7 ? 0.55 : z > 0 && z < 2.6 ? 0.62 : 1);
       par[i * 4 + 1] = (0.05 + r() * 0.04) * (1 + far * 2.2);
       par[i * 4 + 2] = r() * Math.PI;
       par[i * 4 + 3] = r();
@@ -726,6 +733,7 @@ export function createRideScene(canvas: HTMLCanvasElement, opts: RideOptions = {
     skyU.uSun.value.copy(next.sun);
     grassU.uCenterX.value = next.camX;
     pollenU.uCenterX.value = next.camX;
+    dirty = true;
     if (!running) render(clock);
   }
 
@@ -736,6 +744,7 @@ export function createRideScene(canvas: HTMLCanvasElement, opts: RideOptions = {
   let raf = 0;
   let last = 0;
   let lastKm = -1;
+  let dirty = true;
 
   function render(t: number) {
     const L = layout!;
@@ -770,6 +779,10 @@ export function createRideScene(canvas: HTMLCanvasElement, opts: RideOptions = {
     const k = Math.min(1, dt * 2.5);
     ptr.cx += (ptr.x - ptr.cx) * k;
     ptr.cy += (ptr.y - ptr.cy) * k;
+    // nothing moved (no time passed): skip the draw instead of repainting
+    // an identical frame
+    if (dt === 0 && !dirty) return;
+    dirty = false;
     render(clock);
   }
 
@@ -790,6 +803,7 @@ export function createRideScene(canvas: HTMLCanvasElement, opts: RideOptions = {
     setPointer(x, y) {
       ptr.x = x;
       ptr.y = y;
+      dirty = true;
     },
     resize,
     dispose() {

@@ -75,7 +75,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
           </p>
           <Split as="h1" text={p.title} className="d-xxl mt-s" trigger="ready" />
           <p className="t-lead mt-m" style={{ maxWidth: "26ch" }} data-fade="intro" data-delay="0.3">
-            {p.sideText}.
+            {p.sideText.replace(/\.$/, "")}.
           </p>
           <dl className="cs-meta" data-fade="intro" data-delay="0.45">
             <div>
@@ -116,15 +116,15 @@ export default async function CaseStudyPage({ params }: PageProps) {
       <div className="wrap">
         <div className="cs-media" data-clip="">
           {p.video ? (
-            <video src={p.video} poster={p.image} autoPlay muted loop playsInline preload="metadata" aria-label={`${p.title} demo video`} data-parallax="0.12" />
+            <video src={p.video} poster={p.image} autoPlay muted loop playsInline preload="metadata" aria-label={`${p.title} demo video`} data-parallax="0.07" />
           ) : (
-            <Image src={p.image} alt={`${p.title} screenshot`} fill sizes="100vw" priority data-parallax="0.12" style={{ objectFit: "cover", objectPosition: "top", height: "115%", top: "-7.5%" }} />
+            <Image src={p.image} alt={`${p.title} screenshot`} fill sizes="100vw" priority data-parallax="0.07" style={{ objectFit: "cover", objectPosition: "top", height: "108%", top: "-4%" }} />
           )}
         </div>
       </div>
 
       {/* overview */}
-      <section className="sec" aria-label="Overview">
+      <section className="sec" aria-label="Overview" style={{ paddingBottom: "clamp(48px, 6vw, 96px)" }}>
         <div className="wrap">
           <div className="cs-overview">
             <div>

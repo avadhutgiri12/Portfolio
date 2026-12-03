@@ -19,7 +19,7 @@ export default function Explainer({ steps, title, lead, projectId }: { steps: St
     if (!el) return;
     const panels = gsap.utils.toArray<HTMLElement>(".ex-panel", el);
     const dots = gsap.utils.toArray<HTMLElement>(".ex-dot-on", el);
-    const nums = gsap.utils.toArray<HTMLElement>(".ex-dot span", el);
+    const nums = gsap.utils.toArray<HTMLElement>(".ex-num", el);
     const labels = gsap.utils.toArray<HTMLElement>(".ex-label", el);
     const bars = gsap.utils.toArray<HTMLElement>(".ex-progress b", el);
     const fill = el.querySelector(".ex-rail-fill");
@@ -94,7 +94,7 @@ export default function Explainer({ steps, title, lead, projectId }: { steps: St
               <li className="ex-node" key={s.key}>
                 <span className="ex-dot">
                   <span className="ex-dot-on" style={{ transform: "scale(0)" }} />
-                  <span>{String(i + 1).padStart(2, "0")}</span>
+                  <span className="ex-num">{String(i + 1).padStart(2, "0")}</span>
                 </span>
                 <span className="ex-label">
                   <strong>{s.node}</strong>
