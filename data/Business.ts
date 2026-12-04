@@ -45,7 +45,7 @@ export const BIZ_HERO_DATA: BizHeroData = {
     },
     secondary: {
       text: "Free notes",
-      href: "/notes",
+      href: "/business/notes",
       icon: "↓",
     },
   },
