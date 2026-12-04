@@ -74,8 +74,7 @@ export default function ServicePanels() {
               {s.number}
             </span>
             <div className="b-panel-head">
-              <span className="mk mk-row">{s.number}</span>
-              <span className="mk">{s.category}</span>
+              <span className="mk mk-row">{s.category}</span>
             </div>
             <h2 className="d-l">{s.title}</h2>
             <p className="t-lead">{s.description}</p>
