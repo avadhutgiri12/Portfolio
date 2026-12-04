@@ -88,7 +88,7 @@ export default function ServicePanels() {
                 ))}
               </div>
               <a className="link-u" href="#contact">
-                Start a {s.dialLabel.toLowerCase()} project <Arrow size={14} />
+                Start this project <Arrow size={14} />
               </a>
             </div>
           </li>

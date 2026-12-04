@@ -423,7 +423,7 @@
   align-items: baseline;
   padding: 12px 0;
   border-top: 1px solid var(--c-line-ink);
-  color: var(--c-on-ink-3);
+  color: var(--c-on-ink-2);
   transition: color 0.35s var(--ease);
 }
 .biz .b-idx li:last-child a {
@@ -534,4 +534,10 @@
   .biz .b-panel h2 {
     margin-top: 40px;
   }
+}
+
+/* footer sign-off reads as one word: "techie.addy" */
+.biz .foot-word {
+  justify-content: flex-start;
+  font-size: clamp(56px, 23.4vw, 400px);
 }
