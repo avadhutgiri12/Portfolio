@@ -539,5 +539,5 @@
 /* footer sign-off reads as one word: "techie.addy" */
 .biz .foot-word {
   justify-content: flex-start;
-  font-size: clamp(56px, 23.4vw, 400px);
+  font-size: clamp(56px, 22.6vw, 390px);
 }
