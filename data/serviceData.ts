@@ -1,5 +1,5 @@
 // Centralized data for the Services page and its components.
-// Copy is built only from facts already on the site (portfolio.ts, KineticContact).
+// Copy is built only from facts already on the site (portfolio.ts and the old contact section).
 
 export interface Service {
   /** Stable anchor id for the card, used by the hero dial. */

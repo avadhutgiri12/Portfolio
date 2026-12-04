@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Bebas_Neue, JetBrains_Mono, Lexend, Roboto } from "next/font/google";
+import { Bebas_Neue, JetBrains_Mono, Lexend } from "next/font/google";
 import "./site.css";
 
 const bebasNeue = Bebas_Neue({
@@ -13,13 +13,6 @@ const bebasNeue = Bebas_Neue({
 // 400 everywhere it was used and adds the 500/600 the Services page needs.
 const xmind = Lexend({
   variable: "--font-xmind",
-  subsets: ["latin"],
-});
-
-// Roboto is still used by the /business pages
-const roboto = Roboto({
-  variable: "--font-roboto",
-  weight: "400",
   subsets: ["latin"],
 });
 
@@ -183,7 +176,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
         />
       </head>
-      <body className={`${bebasNeue.variable} ${xmind.variable} ${roboto.variable} ${jet.variable}`} style={{ margin: 0, background: "#0f0e0c" }}>
+      <body className={`${bebasNeue.variable} ${xmind.variable} ${jet.variable}`} style={{ margin: 0, background: "#0f0e0c" }}>
         {children}
       </body>
     </html>
