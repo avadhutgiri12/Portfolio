@@ -1,41 +1,37 @@
+import { Fraunces, Inter_Tight } from "next/font/google";
 import SiteShell from "@/components/site/SiteShell";
-import Loader from "@/components/site/Loader";
-import Nav from "@/components/site/Nav";
-import Footer from "@/components/site/Footer";
+import BizNav from "@/components/business/Nav";
+import BizFooter from "@/components/business/Footer";
 import "./business.css";
 
-// techie.addy for business: same design system as the main site (site.css),
-// with its own brand, nav and footer. Extra styles live in business.css and
-// are scoped under .biz so they never reach the main site's routes.
-const LINKS = [
-  { label: "Services", href: "/business/services" },
-  { label: "Free notes", href: "/business/notes" },
-  { label: "Portfolio", href: "/" },
-];
+// techie.addy for business, "Studio Light": warm paper, Fraunces display,
+// Inter Tight text, #ffbe38 as the only accent. Both fonts are loaded here so
+// they only ship with /business, and every style in business.css is scoped
+// under .bz so nothing reaches the main portfolio.
+const fraunces = Fraunces({
+  variable: "--font-fraunces",
+  subsets: ["latin"],
+  axes: ["opsz"],
+  style: ["normal", "italic"],
+  display: "swap",
+});
+
+const interTight = Inter_Tight({
+  variable: "--font-inter-tight",
+  subsets: ["latin"],
+  display: "swap",
+});
 
 export default function BusinessLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="site biz">
-      <a className="skip-link" href="#main">
+    <div className={`bz ${fraunces.variable} ${interTight.variable}`}>
+      <a className="bz-skip" href="#main">
         Skip to content
       </a>
       <SiteShell>
-        <Loader name="TECHIE.ADDY" meta="Business · 2026" />
-        <Nav
-          brand={{ label: "techie.addy", href: "/business", tag: "Business" }}
-          links={LINKS}
-          menu={[...LINKS, { label: "Contact", href: "#contact" }]}
-          cta={{ label: "Start a project", href: "#contact" }}
-        />
+        <BizNav />
         <main id="main">{children}</main>
-        <Footer
-          blurb="Websites, web apps and AI tools for businesses and organisations. Udgir, Maharashtra, India."
-          pages={[{ label: "Business", href: "/business" }, ...LINKS]}
-          crossLink={{ label: "Avadhut Giri, portfolio", href: "/" }}
-          word={["techie", ".addy"]}
-          copyright="© 2026 techie.addy · Avadhut Giri"
-          tagline="Websites · Web apps · AI tools"
-        />
+        <BizFooter />
       </SiteShell>
     </div>
   );

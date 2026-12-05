@@ -12,24 +12,7 @@ import { Arrow } from "./Icons";
  * scroll, slides away while scrolling down and returns on the way up.
  * Below 860px the links move into a full-screen menu.
  */
-type NavLink = { label: string; href: string };
-
-export type NavProps = {
-  /** logo text and where it goes */
-  brand?: { label: string; href: string; tag?: string };
-  /** desktop links (the CTA is separate) */
-  links?: NavLink[];
-  /** full-screen menu links, after the brand's own "Home" entry */
-  menu?: NavLink[];
-  cta?: NavLink;
-};
-
-export default function Nav({
-  brand = { label: PROFILE.short, href: "/" },
-  links = NAV.filter((n) => n.href !== "/contact"),
-  menu = NAV,
-  cta = { label: "Let's talk", href: "/contact" },
-}: NavProps) {
+export default function Nav() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const navRef = useRef<HTMLElement>(null);
@@ -97,21 +80,19 @@ export default function Nav({
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
-  const isCurrent = (href: string) =>
-    !href.includes("#") && (pathname === href || pathname.startsWith(href + "/")) ? "page" : undefined;
+  const isCurrent = (href: string) => (pathname === href || pathname.startsWith(href + "/") ? "page" : undefined);
 
   return (
     <>
       <header className="nav" ref={navRef}>
         <nav className="nav-pill" aria-label="Main">
           <span className="nav-bg" ref={bgRef} />
-          <Link href={brand.href} className="nav-logo" aria-label={`${brand.label}, home`}>
+          <Link href="/" className="nav-logo" aria-label={`${PROFILE.name}, home`}>
             <i />
-            {brand.label}
-            {brand.tag ? <span className="mk nav-tag">{brand.tag}</span> : null}
+            {PROFILE.short}
           </Link>
           <ul className="nav-links">
-            {links.map((n) => (
+            {NAV.filter((n) => n.href !== "/contact").map((n) => (
               <li key={n.href}>
                 <Link href={n.href} aria-current={isCurrent(n.href)}>
                   {n.label}
@@ -119,8 +100,8 @@ export default function Nav({
               </li>
             ))}
           </ul>
-          <Link href={cta.href} className="btn btn--accent nav-cta" data-magnetic="">
-            {cta.label}
+          <Link href="/contact" className="btn btn--accent nav-cta" data-magnetic="">
+            Let&apos;s talk
             <span className="btn-ico">
               <Arrow size={14} />
             </span>
@@ -140,14 +121,9 @@ export default function Nav({
 
       <div className="menu" id="site-menu" ref={menuRef} aria-hidden={!open}>
         <ul>
-          {[{ label: "Home", href: brand.href }, ...menu].map((n, i) => (
+          {[{ label: "Home", href: "/" }, ...NAV].map((n, i) => (
             <li key={n.href}>
-              <Link
-                href={n.href}
-                aria-current={n.href === brand.href ? (pathname === brand.href ? "page" : undefined) : isCurrent(n.href)}
-                tabIndex={open ? 0 : -1}
-                onClick={() => setOpen(false)}
-              >
+              <Link href={n.href} aria-current={n.href === "/" ? (pathname === "/" ? "page" : undefined) : isCurrent(n.href)} tabIndex={open ? 0 : -1}>
                 {n.label}
                 <span className="mk">{String(i + 1).padStart(2, "0")}</span>
               </Link>

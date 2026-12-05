@@ -15,7 +15,7 @@ function markReady() {
  * the root layout adds .intro-seen before paint when it already played, so a
  * repeat visit never flashes it.
  */
-export default function Loader({ name = "AVADHUT GIRI", meta = "Portfolio · 2026" }: { name?: string; meta?: string }) {
+export default function Loader() {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -47,7 +47,7 @@ export default function Loader({ name = "AVADHUT GIRI", meta = "Portfolio · 202
     };
   }, []);
 
-  const letters = name.split("");
+  const letters = "AVADHUT GIRI".split("");
   return (
     <div className="loader" ref={ref} aria-hidden="true">
       <div className="loader-in">
@@ -60,7 +60,7 @@ export default function Loader({ name = "AVADHUT GIRI", meta = "Portfolio · 202
         </div>
         <div className="loader-bar" />
         <div className="loader-meta mk">
-          <span>{meta}</span>
+          <span>Portfolio · 2026</span>
           <span className="loader-count">000</span>
         </div>
       </div>

@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
-import PageHead from "@/components/site/PageHead";
-import NotesList from "@/components/site/NotesList";
-import { Btn } from "@/components/site/Icons";
-import ContactSection from "@/components/site/Contact";
-import { BIZ_CONTACT_TYPES } from "@/components/business/Sections";
+import BizPageHead from "@/components/business/PageHead";
+import NotesBrowser from "@/components/business/NotesBrowser";
+import ProjectSection from "@/components/business/ProjectForm";
 import { NOTES, notesSeries } from "@/data/notesData";
 
 const title = "techie.addy — Free Notes";
@@ -21,23 +19,19 @@ export default function BusinessNotesPage() {
   const sorted = [...NOTES].sort((a, b) => b.date.localeCompare(a.date));
   return (
     <>
-      <PageHead
-        marker={`@techie.addy · ${NOTES.length} free PDFs`}
-        title="One stop library for builders"
-        accentFrom={3}
-        lead={notesSeries.line}
-        aside={
-          <Btn href="https://www.instagram.com/techie.addy/" variant="ghost" external>
-            Follow @techie.addy
-          </Btn>
-        }
-      />
-      <section className="sec--tight" aria-label="Notes" style={{ paddingTop: 0 }}>
-        <div className="wrap">
-          <NotesList notes={sorted} />
+      <BizPageHead marker={`@techie.addy · ${NOTES.length} free PDFs`} title="One stop library" mark="for builders" lead={notesSeries.line}>
+        <div className="bz-ctas">
+          <a className="bz-btn bz-btn--line" href="https://www.instagram.com/techie.addy/" target="_blank" rel="noopener noreferrer">
+            Follow @techie.addy <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </BizPageHead>
+      <section className="bz-sec bz-sec--tight" aria-label="Notes">
+        <div className="bz-wrap">
+          <NotesBrowser notes={sorted} />
         </div>
       </section>
-      <ContactSection marker="Start a project" title="Tell me what you need." lead="Taking on new projects now, remote or on-site, big or small." types={BIZ_CONTACT_TYPES} />
+      <ProjectSection />
     </>
   );
 }

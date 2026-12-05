@@ -11,7 +11,7 @@ const TYPES = ["Website", "Web app", "Machine learning", "AI and automation", "D
  * There is no /api/contact route, so the form composes an email and opens it
  * in the visitor's own mail app (mailto). Nothing is sent from the page.
  */
-export function ContactForm({ types = TYPES }: { types?: string[] }) {
+export function ContactForm() {
   const [sent, setSent] = useState(false);
   const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -37,8 +37,8 @@ export function ContactForm({ types = TYPES }: { types?: string[] }) {
       </div>
       <div className="field field--full">
         <label htmlFor="cf-type">What is it about?</label>
-        <select id="cf-type" name="type" defaultValue={types[0]}>
-          {types.map((t) => (
+        <select id="cf-type" name="type" defaultValue="Website">
+          {TYPES.map((t) => (
             <option key={t}>{t}</option>
           ))}
         </select>
@@ -62,17 +62,7 @@ export function ContactForm({ types = TYPES }: { types?: string[] }) {
   );
 }
 
-export default function ContactSection({
-  marker = "04 — Contact",
-  title = "Let's build the next one.",
-  lead = "Open to internships and freelance projects. Tell me what you are building.",
-  types,
-}: {
-  marker?: string;
-  title?: string;
-  lead?: string;
-  types?: string[];
-}) {
+export default function ContactSection({ marker = "04 — Contact", title = "Let's build the next one." }: { marker?: string; title?: string }) {
   return (
     <section className="sec on-accent contact" id="contact" aria-labelledby="contact-h">
       <div className="wrap">
@@ -82,7 +72,7 @@ export default function ContactSection({
         <Split as="h2" id="contact-h" text={title} className="d-xl contact-title mt-s" />
         <div className="contact-grid">
           <div data-fade="">
-            <p className="t-lead">{lead}</p>
+            <p className="t-lead">Open to internships and freelance projects. Tell me what you are building.</p>
             <a className="contact-email link-u" href={`mailto:${PROFILE.email}`}>
               {PROFILE.email}
             </a>
@@ -100,7 +90,7 @@ export default function ContactSection({
             </ul>
           </div>
           <div data-fade="" data-delay="0.1">
-            <ContactForm types={types} />
+            <ContactForm />
           </div>
         </div>
       </div>

@@ -29,7 +29,7 @@ export interface BizHeroData {
 }
 
 export const BIZ_HERO_DATA: BizHeroData = {
-  eyebrow: "Web apps and websites for",
+  eyebrow: "Web apps and websites for small businesses",
   heading: {
     line1: "Business",
     line2: "That Ships.",
@@ -65,17 +65,17 @@ export const BIZ_ABOUT_TECH_STACK: TechStackGroup[] = [
   {
     number: "01",
     title: "Frontend",
-    technologies: ["NEXT.JS", "REACT", "TYPESCRIPT", "TAILWIND CSS"],
+    technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
   },
   {
     number: "02",
     title: "Backend & APIs",
-    technologies: ["PYTHON", "FASTAPI", "REST APIs"],
+    technologies: ["Python", "FastAPI", "REST APIs"],
   },
   {
     number: "03",
     title: "Database & Cloud",
-    technologies: ["SUPABASE", "FIREBASE", "FIRESTORE"],
+    technologies: ["Supabase", "Firebase", "Firestore"],
   },
 ];
 

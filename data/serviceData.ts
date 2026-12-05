@@ -2,13 +2,11 @@
 // Copy is built only from facts already on the site (portfolio.ts and the old contact section).
 
 export interface Service {
-  /** Stable anchor id for the card, used by the hero dial. */
+  /** Stable anchor id for the service, used by the index and accordion. */
   id: string;
   number: string;
   category: string;
   title: string;
-  /** Short name shown on the hero dial. */
-  dialLabel: string;
   description: string;
   tags: string[];
 }
@@ -35,7 +33,6 @@ export interface ServiceHeroData {
       href: string;
     };
   };
-  dialCaption: string;
   heroFooter: {
     left: string;
     right: string;
@@ -82,7 +79,6 @@ export const SERVICE_HERO_DATA: ServiceHeroData = {
       href: "#contact",
     },
   },
-  dialCaption: "Scroll to turn the dial, or pick a service",
   heroFooter: {
     left: "Next.js · Python · scikit-learn · SQL",
     right: "Six services below",
@@ -96,7 +92,6 @@ export const SERVICES_DATA: Service[] = [
     number: "01",
     category: "Web development",
     title: "Web development",
-    dialLabel: "Web",
     description:
       "Responsive websites and web apps in React and Next.js, built for small businesses and full-stack projects.",
     tags: ["React", "Next.js", "UI development"],
@@ -106,7 +101,6 @@ export const SERVICES_DATA: Service[] = [
     number: "02",
     category: "Machine learning",
     title: "Machine learning",
-    dialLabel: "ML",
     description:
       "Models in Python and scikit-learn that turn data into predictions, like property price estimates or real-time fall detection.",
     tags: ["Python", "Scikit-learn", "Modeling"],
@@ -116,7 +110,6 @@ export const SERVICES_DATA: Service[] = [
     number: "03",
     category: "AI and automation",
     title: "AI and automation",
-    dialLabel: "Automation",
     description:
       "Python scripts and API connections that take repetitive steps off your plate.",
     tags: ["APIs", "Python", "Workflow"],
@@ -126,7 +119,6 @@ export const SERVICES_DATA: Service[] = [
     number: "04",
     category: "Data and dashboards",
     title: "Data solutions",
-    dialLabel: "Data",
     description:
       "Cleaning, analysis and dashboards in Pandas and SQL, so trends are easy to read and share.",
     tags: ["Pandas", "SQL", "Dashboards"],
@@ -136,7 +128,6 @@ export const SERVICES_DATA: Service[] = [
     number: "05",
     category: "Video and marketing",
     title: "Promo videos",
-    dialLabel: "Video",
     description:
       "Promo videos for small businesses: offers, events and product launches, made with AI tools.",
     tags: ["AI video", "Marketing", "Content creation"],
@@ -146,7 +137,6 @@ export const SERVICES_DATA: Service[] = [
     number: "06",
     category: "Management systems",
     title: "Management systems",
-    dialLabel: "Records",
     description:
       "Web apps that replace paper records with a searchable database.",
     tags: ["Web apps", "Database", "Automation"],

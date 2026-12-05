@@ -3,28 +3,7 @@
 import Link from "next/link";
 import { NAV, PROFILE, SOCIALS } from "@/data/site";
 
-type FLink = { label: string; href: string };
-
-export type FooterProps = {
-  /** first column, under "Based in" */
-  blurb?: string;
-  pages?: FLink[];
-  /** extra internal link at the end of "Elsewhere" */
-  crossLink?: FLink;
-  /** the oversized sign-off, second word in the accent */
-  word?: [string, string];
-  copyright?: string;
-  tagline?: string;
-};
-
-export default function Footer({
-  blurb = `${PROFILE.place}. Open to internships and freelance projects.`,
-  pages = [{ label: "Home", href: "/" }, ...NAV],
-  crossLink = { label: "techie.addy for business", href: "/business" },
-  word = ["Avadhut", "Giri"],
-  copyright = `© 2026 ${PROFILE.name}`,
-  tagline = "Design · Development · ML",
-}: FooterProps) {
+export default function Footer() {
   return (
     <footer className="foot">
       <div className="wrap">
@@ -32,12 +11,15 @@ export default function Footer({
         <div className="foot-grid mt-m">
           <div>
             <h4 className="mk">Based in</h4>
-            <p className="t-body">{blurb}</p>
+            <p className="t-body">{PROFILE.place}. Open to internships and freelance projects.</p>
           </div>
           <div>
             <h4 className="mk">Pages</h4>
             <ul>
-              {pages.map((n) => (
+              <li>
+                <Link href="/">Home</Link>
+              </li>
+              {NAV.map((n) => (
                 <li key={n.href}>
                   <Link href={n.href}>{n.label}</Link>
                 </li>
@@ -55,7 +37,7 @@ export default function Footer({
                 </li>
               ))}
               <li>
-                <Link href={crossLink.href}>{crossLink.label}</Link>
+                <Link href="/business">techie.addy for business</Link>
               </li>
             </ul>
           </div>
@@ -69,12 +51,12 @@ export default function Footer({
           </div>
         </div>
         <div className="foot-word" aria-hidden="true">
-          <span>{word[0]}</span>
-          <span>{word[1]}</span>
+          <span>Avadhut</span>
+          <span>Giri</span>
         </div>
         <div className="foot-base mk">
-          <span>{copyright}</span>
-          <span>{tagline}</span>
+          <span>© 2026 {PROFILE.name}</span>
+          <span>Design · Development · ML</span>
           <button className="foot-top mk" onClick={() => window.__lenis?.scrollTo(0, { duration: 1.6 })}>
             Back to top ↑
           </button>

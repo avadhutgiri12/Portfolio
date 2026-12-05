@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import BizHomeHero from "@/components/business/Hero";
-import { BizAboutSection, BizNotesPreview, BizServicesPreview, BIZ_CONTACT_TYPES } from "@/components/business/Sections";
-import ContactSection from "@/components/site/Contact";
+import BizHero from "@/components/business/Hero";
+import { BizAbout, BizNotesPreview, BizProcess, BizServices, BizStack } from "@/components/business/Sections";
+import ProjectSection from "@/components/business/ProjectForm";
 
 const title = "techie.addy — Web apps and websites for business";
 const description =
@@ -18,16 +18,13 @@ export const metadata: Metadata = {
 export default function BusinessPage() {
   return (
     <>
-      <BizHomeHero />
-      <BizAboutSection />
-      <BizServicesPreview />
+      <BizHero />
+      <BizServices />
+      <BizAbout />
+      <BizStack />
+      <BizProcess />
       <BizNotesPreview />
-      <ContactSection
-        marker="04 — Contact"
-        title="Tell me what you need."
-        lead="Taking on new projects now, remote or on-site, big or small."
-        types={BIZ_CONTACT_TYPES}
-      />
+      <ProjectSection />
     </>
   );
 }
