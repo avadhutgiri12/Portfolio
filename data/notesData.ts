@@ -134,6 +134,15 @@ export const NOTES: Note[] = [
     downloadUrl: "/notes/Dreambeans_Guide.pdf",
     date: "2026-11-13",
   },
+  {
+    slug: "free-claude-code-setup",
+    tag: "Guide",
+    title: "Free Claude Code Setup Guide",
+    description:
+      "Run Claude Code for free with an NVIDIA NIM API key and open-source models using the free-claude-code repo: install, start the server, add your key, connect VS Code, and fix common issues.",
+    downloadUrl: "/notes/Free-Claude-Code-Setup-Guide.pdf",
+    date: "2026-12-05",
+  },
 ];
 
 export const notesSeries = {
