@@ -224,7 +224,7 @@ export function BizNotesPreview() {
         </ul>
         <div className="bz-more" data-fade="">
           <span>{NOTES.length} free PDFs so far.</span>
-          <Link className="bz-ulink" href="/business/notes">
+          <Link className="bz-ulink" href="/notes">
             All notes <span aria-hidden="true">→</span>
           </Link>
         </div>
