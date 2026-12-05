@@ -1231,13 +1231,6 @@ body,
 .foot-grid ul a:hover {
   color: var(--c-accent);
 }
-.foot-clock {
-  font-family: var(--f-display);
-  font-size: clamp(56px, 6vw, 96px);
-  line-height: 0.9;
-  font-variant-numeric: tabular-nums;
-  margin: 8px 0 6px;
-}
 .foot-word {
   margin-top: clamp(56px, 7vw, 110px);
   font-family: var(--f-display);
@@ -1567,6 +1560,10 @@ body,
   .note-row > :nth-child(3),
   .note-row > :nth-child(4) {
     grid-column: 2;
+  }
+  .note-row > .note-dl {
+    justify-self: start;
+    width: auto;
   }
 }
 

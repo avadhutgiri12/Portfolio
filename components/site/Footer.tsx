@@ -1,37 +1,16 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
 import { NAV, PROFILE, SOCIALS } from "@/data/site";
 
-function istTime() {
-  return new Intl.DateTimeFormat("en-GB", {
-    timeZone: PROFILE.timezone,
-    hour: "2-digit",
-    minute: "2-digit",
-    second: "2-digit",
-    hour12: false,
-  }).format(new Date());
-}
-
 export default function Footer() {
-  const [time, setTime] = useState("--:--:--");
-  useEffect(() => {
-    setTime(istTime());
-    const id = setInterval(() => setTime(istTime()), 1000);
-    return () => clearInterval(id);
-  }, []);
-
   return (
     <footer className="foot">
       <div className="wrap">
         <span className="rule" data-line="" />
         <div className="foot-grid mt-m">
           <div>
-            <p className="mk mk-row">Local time in Udgir</p>
-            <p className="foot-clock" aria-live="off">
-              {time} <span className="accent">IST</span>
-            </p>
+            <h4 className="mk">Based in</h4>
             <p className="t-body">{PROFILE.place}. Open to internships and freelance projects.</p>
           </div>
           <div>
