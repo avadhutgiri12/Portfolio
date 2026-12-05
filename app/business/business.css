@@ -301,6 +301,19 @@ body:has(.bz) {
   background: var(--bz-acc);
   border-color: var(--bz-acc);
 }
+.bz-menu {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  background: var(--bz-paper);
+  border-bottom: 1px solid var(--bz-line);
+  box-shadow: 0 24px 40px -24px rgba(28, 26, 22, 0.25);
+  animation: bz-fade 0.35s var(--bz-ease) both;
+}
+.bz-menu[hidden] {
+  display: none;
+}
 .bz-menu ul {
   display: grid;
   gap: 4px;
@@ -326,6 +339,7 @@ body:has(.bz) {
   font-weight: 600;
   margin-top: 10px;
   display: inline-flex;
+  gap: 8px;
   background: var(--bz-ink);
   color: var(--bz-paper);
   border-radius: 999px;
@@ -1245,6 +1259,10 @@ body:has(.bz) {
   }
   .bz-form {
     grid-template-columns: 1fr;
+  }
+  .bz-chips .bz-chip {
+    font-size: 13.5px;
+    padding: 7px 13px;
   }
   .bz-phead {
     padding: 32px 0 44px;
