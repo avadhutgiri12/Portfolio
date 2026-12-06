@@ -21,6 +21,8 @@ export const SOCIALS = [
   { label: "GitHub", handle: "avadhutgiri12", url: "https://github.com/avadhutgiri12" },
   { label: "LinkedIn", handle: "avadhutgiri12", url: "https://www.linkedin.com/in/avadhutgiri12" },
   { label: "Instagram", handle: "@techie.addy", url: "https://www.instagram.com/techie.addy/" },
+  { label: "X", handle: "@techieaddyy", url: "https://x.com/techieaddyy" },
+  { label: "YouTube", handle: "@techieaddyy", url: "https://www.youtube.com/@techieaddyy" },
 ];
 
 export const NAV = [

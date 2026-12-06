@@ -93,6 +93,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
+    site: "@techieaddyy",
+    creator: "@techieaddyy",
     title: "Avadhut Giri | ML Engineer & Full-Stack Developer",
     description:
       "Machine Learning Engineer & Full-Stack Developer building AI-powered applications and scalable web systems.",
@@ -133,6 +135,8 @@ export default function RootLayout({
       "https://github.com/avadhutgiri12",
       "https://www.linkedin.com/in/avadhutgiri12",
       "https://www.instagram.com/techie.addy/",
+      "https://x.com/techieaddyy",
+      "https://www.youtube.com/@techieaddyy",
     ],
     jobTitle: "Machine Learning Engineer & Full-Stack Developer",
     worksFor: {
