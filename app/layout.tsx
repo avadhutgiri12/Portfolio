@@ -136,6 +136,7 @@ export default function RootLayout({
       "https://www.linkedin.com/in/avadhutgiri12",
       "https://www.instagram.com/techie.addy/",
       "https://x.com/techieaddyy",
+      "https://www.youtube.com/@techieaddyy",
     ],
     jobTitle: "Machine Learning Engineer & Full-Stack Developer",
     worksFor: {
