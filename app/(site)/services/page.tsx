@@ -1,14 +1,15 @@
+import { pageMeta } from "@/lib/seo";
 import PageHead from "@/components/site/PageHead";
 import ContactSection from "@/components/site/Contact";
 import { Services } from "@/components/site/Sections";
 import { Btn } from "@/components/site/Icons";
 import { SERVICE_HERO_DATA } from "@/data/site";
 
-export const metadata = {
+export const metadata = pageMeta({
   title: "Services",
   description: "Websites, web apps, machine learning models, data dashboards, automation and promo videos for small businesses and teams.",
-  alternates: { canonical: "https://avadhutgiri.in/services" },
-};
+  path: "/services",
+});
 
 const STEPS = [
   { n: "01", t: "Tell me", d: "What you need, who it is for and when you need it. A few lines is enough to start." },

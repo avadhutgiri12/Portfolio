@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import PageHead from "@/components/site/PageHead";
 import NotesList from "@/components/site/NotesList";
 import { Btn } from "@/components/site/Icons";
@@ -7,13 +7,12 @@ import { NOTES, notesSeries } from "@/data/notesData";
 const title = "Free notes for builders";
 const description = "Practical guides, checklists and references for builders from @techie.addy. Download, read, apply.";
 
-export const metadata: Metadata = {
-  title,
-  description,
-  alternates: { canonical: "/notes" },
-  openGraph: { title, description, url: "/notes", siteName: "techie.addy", type: "website" },
-  twitter: { card: "summary_large_image", title, description },
-};
+export const metadata = pageMeta({
+  title: title,
+  description: description,
+  path: "/notes",
+  siteName: "techie.addy",
+});
 
 export default function NotesPage() {
   const sorted = [...NOTES].sort((a, b) => b.date.localeCompare(a.date));

@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import PageHead from "@/components/site/PageHead";
@@ -6,11 +7,11 @@ import { AlsoShipped } from "@/components/site/Sections";
 import { Arrow } from "@/components/site/Icons";
 import { BACKEND_SKILLS, CASE_STUDIES, FEATURED, FRONTEND_SKILLS, TOOLING_SKILLS } from "@/data/site";
 
-export const metadata = {
+export const metadata = pageMeta({
   title: "Work",
   description: "Case studies and side projects by Avadhut Giri: CareSight AI fall detection, HomeWorth, LibraryHub, HireCraft and Addy Clips.",
-  alternates: { canonical: "https://avadhutgiri.in/work" },
-};
+  path: "/work",
+});
 
 export default function WorkPage() {
   const groups = [

@@ -91,6 +91,13 @@ export const metadata: Metadata = {
       },
     ],
   },
+  twitter: {
+    card: "summary_large_image",
+    title: "Avadhut Giri | ML Engineer & Full-Stack Developer",
+    description:
+      "Machine Learning Engineer & Full-Stack Developer building AI-powered applications and scalable web systems.",
+    images: [`${siteUrl}/og-image.png`],
+  },
   robots: {
     index: true,
     follow: true,
