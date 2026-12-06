@@ -35,6 +35,6 @@ export function pageMeta({
     description,
     alternates: { canonical: path },
     openGraph: { type, url: path, title: shareTitle, description, siteName, locale: "en_US", images },
-    twitter: { card: "summary_large_image", title: shareTitle, description, images: [image] },
+    twitter: { card: "summary_large_image", site: "@techieaddyy", creator: "@techieaddyy", title: shareTitle, description, images: [image] },
   };
 }

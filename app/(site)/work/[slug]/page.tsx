@@ -32,7 +32,7 @@ export async function generateMetadata({ params }: PageProps) {
       siteName: "Avadhut Giri",
       images: [{ url: `${siteUrl}${p.image}`, width: 1200, height: 630, alt: `${p.title} preview` }],
     },
-    twitter: { card: "summary_large_image", title: `${p.title} — Case study`, description: p.description, images: [`${siteUrl}${p.image}`] },
+    twitter: { card: "summary_large_image", site: "@techieaddyy", creator: "@techieaddyy", title: `${p.title} — Case study`, description: p.description, images: [`${siteUrl}${p.image}`] },
   };
 }
 

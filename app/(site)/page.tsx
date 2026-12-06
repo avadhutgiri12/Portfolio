@@ -18,6 +18,8 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
+    site: "@techieaddyy",
+    creator: "@techieaddyy",
     title: "Avadhut Giri — ML Engineer & Full-Stack Developer",
     description: "Web apps and machine learning that actually ship.",
     images: ["https://avadhutgiri.in/og-image.png"],
