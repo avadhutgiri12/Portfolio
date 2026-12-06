@@ -1,12 +1,13 @@
+import { pageMeta } from "@/lib/seo";
 import PageHead from "@/components/site/PageHead";
 import ContactSection from "@/components/site/Contact";
 import { AWARDS, EDUCATION } from "@/data/site";
 
-export const metadata = {
+export const metadata = pageMeta({
   title: "Academics",
   description: "Education and achievements of Avadhut Giri: Computer Science in Udgir, 1st prize at TechNova 2026, IIT Guwahati Data Science course.",
-  alternates: { canonical: "https://avadhutgiri.in/academics" },
-};
+  path: "/academics",
+});
 
 export default function AcademicsPage() {
   return (

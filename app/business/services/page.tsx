@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import BizPageHead from "@/components/business/PageHead";
 import ServiceIndex from "@/components/business/ServiceIndex";
 import { BizProcess } from "@/components/business/Sections";
@@ -9,13 +9,13 @@ const title = "Services — techie.addy";
 const description =
   "Websites, web apps, machine learning models, data dashboards, automation and promo videos for small businesses and teams.";
 
-export const metadata: Metadata = {
-  title: { absolute: title },
-  description,
-  alternates: { canonical: "/business/services" },
-  openGraph: { title, description, url: "/business/services", siteName: "techie.addy", type: "website" },
-  twitter: { card: "summary_large_image", title, description },
-};
+export const metadata = pageMeta({
+  title: title,
+  description: description,
+  path: "/business/services",
+  absolute: true,
+  siteName: "techie.addy",
+});
 
 export default function BusinessServicesPage() {
   const h = SERVICE_HERO_DATA;

@@ -1,12 +1,13 @@
+import { pageMeta } from "@/lib/seo";
 import PageHead from "@/components/site/PageHead";
 import { ContactForm } from "@/components/site/Contact";
 import { PROFILE, SOCIALS } from "@/data/site";
 
-export const metadata = {
+export const metadata = pageMeta({
   title: "Contact",
   description: "Write to Avadhut Giri about a project, an internship or a collaboration.",
-  alternates: { canonical: "https://avadhutgiri.in/contact" },
-};
+  path: "/contact",
+});
 
 export default function ContactPage() {
   return (

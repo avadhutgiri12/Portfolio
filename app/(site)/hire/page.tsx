@@ -1,14 +1,15 @@
+import { pageMeta } from "@/lib/seo";
 import PageHead from "@/components/site/PageHead";
 import ContactSection from "@/components/site/Contact";
 import GithubStats from "@/components/site/GithubStats";
 import { Btn } from "@/components/site/Icons";
 import { EXPERIENCE, PROFILE, SERVICES } from "@/data/site";
 
-export const metadata = {
+export const metadata = pageMeta({
   title: "Hire",
   description: "Hire Avadhut Giri for internships and freelance work in web development and machine learning.",
-  alternates: { canonical: "https://avadhutgiri.in/hire" },
-};
+  path: "/hire",
+});
 
 export default function HirePage() {
   return (
