@@ -8,6 +8,7 @@ export const BIZ_LINKS = [
   { label: "Work", href: "/work" },
   { label: "Business", href: "/business" },
   { label: "Services", href: "/business/services" },
+  { label: "Pricing", href: "/business/pricing" },
 ];
 
 /** Paper nav for /business. Sticks to the top and gains a hairline once you scroll. */
