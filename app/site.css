@@ -510,6 +510,12 @@ body,
   font-size: 14px !important;
   margin-left: 10px;
 }
+.nav-biz {
+  padding: 0 20px !important;
+}
+.nav-biz + .nav-cta {
+  margin-left: 8px;
+}
 .nav-cta .btn-ico {
   width: 30px !important;
   height: 30px !important;
