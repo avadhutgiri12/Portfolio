@@ -100,6 +100,9 @@ export default function Nav() {
               </li>
             ))}
           </ul>
+          <Link href="/business" className="btn btn--ghost nav-cta nav-biz" aria-current={isCurrent("/business")}>
+            Business
+          </Link>
           <Link href="/contact" className="btn btn--accent nav-cta" data-magnetic="">
             Let&apos;s talk
             <span className="btn-ico">
@@ -121,7 +124,7 @@ export default function Nav() {
 
       <div className="menu" id="site-menu" ref={menuRef} aria-hidden={!open}>
         <ul>
-          {[{ label: "Home", href: "/" }, ...NAV].map((n, i) => (
+          {[{ label: "Home", href: "/" }, ...NAV, { label: "Business", href: "/business" }].map((n, i) => (
             <li key={n.href}>
               <Link href={n.href} aria-current={n.href === "/" ? (pathname === "/" ? "page" : undefined) : isCurrent(n.href)} tabIndex={open ? 0 : -1}>
                 {n.label}
