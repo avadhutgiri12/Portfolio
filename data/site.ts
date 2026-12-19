@@ -35,9 +35,14 @@ export const NAV = [
 ];
 
 export const HERO = {
-  headline: "I build web apps and ML that actually ship.",
-  accentFrom: 6, // words from this index on are yellow ("actually ship.")
-  lead: "Computer science student shipping full-stack apps and machine learning, like CareSight AI fall detection and the HomeWorth house-price model.",
+  greeting: "I'M",
+  monogram: "A",
+  name: PROFILE.short,
+  role: "DEVELOPER",
+  roleAccentFrom: 7, // last two letters ("ER") highlighted in accent
+  lead: "ML engineer and full-stack developer building web apps and models that ship.",
+  meta: "CS · ML · Full-Stack",
+  cta: { label: "Latest Project", href: "#work" },
 };
 
 export const ABOUT = {

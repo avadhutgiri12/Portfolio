@@ -2,130 +2,272 @@
 
 import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
-import Split from "./Split";
-import { Btn } from "./Icons";
-import { HERO, PROFILE } from "@/data/site";
-import type { RideHandle } from "@/lib/three/rideScene";
+import { Arrow } from "./Icons";
+import { HERO } from "@/data/site";
+import type { FluidHandle } from "@/lib/three/fluidSplash";
 
 /**
- * Home hero. The three.js ride is code-split and only fetched once the page
- * is idle; until then (and if WebGL is missing) a painted sunset poster
- * stands in. The scene pauses when the hero scrolls away or the tab hides,
- * and renders a single still frame for reduced motion.
+ * Minimal editorial hero: wide display typography, fluid WebGL ink-splash
+ * hover reveal, and clean "AVADHUT" centerpiece text.
  */
 export default function Hero() {
-  const wrapRef = useRef<HTMLDivElement>(null);
+  const wrapRef = useRef<HTMLElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const kmRef = useRef<HTMLElement>(null);
-  const innerRef = useRef<HTMLDivElement>(null);
+  const nameMainRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
-    const canvas = canvasRef.current;
     const wrap = wrapRef.current;
-    if (!canvas || !wrap) return;
+    const canvas = canvasRef.current;
+    if (!wrap) return;
+
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let handle: RideHandle | null = null;
+    const nameChars = Array.from(wrap.querySelectorAll<HTMLElement>(".hero-name-char"));
+    const roleChars = wrap.querySelectorAll<HTMLElement>(".hero-role-char");
+
+    let fluid: FluidHandle | null = null;
     let disposed = false;
     let visible = true;
-    const sync = () => {
-      if (!handle) return;
-      if (visible && !document.hidden) handle.start();
-      else handle.stop();
+
+    const syncFluid = () => {
+      if (!fluid) return;
+      if (visible && !document.hidden) fluid.start();
+      else fluid.stop();
     };
 
-    const boot = async () => {
+    const bootFluid = async () => {
+      if (!canvas || disposed) return;
       try {
-        const test = document.createElement("canvas");
-        if (!test.getContext("webgl2") && !test.getContext("webgl")) return;
-        const { createRideScene } = await import("@/lib/three/rideScene");
+        const { createFluidSplash } = await import("@/lib/three/fluidSplash");
         if (disposed) return;
-        handle = createRideScene(canvas, {
-          reduced,
-          onKm: (km) => {
-            if (kmRef.current) kmRef.current.textContent = km.toFixed(2);
-          },
-        });
-        gsap.to(canvas, { opacity: 1, duration: 1.2, ease: "power2.out" });
-        (window as unknown as { __rideReady?: boolean }).__rideReady = true;
-        sync();
+        fluid = createFluidSplash(canvas, { reduced });
+        if (fluid) {
+          wrap.classList.add("hero-webgl-ready");
+          gsap.to(canvas, { opacity: 1, duration: 0.9, ease: "power2.out" });
+          syncFluid();
+        }
       } catch (e) {
-        console.warn("hero scene unavailable", e);
+        console.warn("fluid hero canvas unavailable", e);
       }
     };
-    const idle = (window as unknown as { requestIdleCallback?: (cb: () => void, o?: object) => number }).requestIdleCallback;
-    if (idle) idle(boot, { timeout: 600 });
-    else setTimeout(boot, 200);
 
-    const io = new IntersectionObserver(([e]) => {
-      visible = e.isIntersecting;
-      sync();
+    bootFluid();
+
+    const io = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      syncFluid();
     });
     io.observe(wrap);
-    const onVis = () => sync();
-    document.addEventListener("visibilitychange", onVis);
-    const ro = new ResizeObserver(() => handle?.resize());
-    ro.observe(wrap);
-    const onMove = (e: PointerEvent) => {
-      handle?.setPointer((e.clientX / window.innerWidth) * 2 - 1, -((e.clientY / window.innerHeight) * 2 - 1));
-    };
-    window.addEventListener("pointermove", onMove, { passive: true });
 
-    // content drifts up and fades as the hero scrolls away
-    let st: gsap.core.Tween | undefined;
-    if (!reduced && innerRef.current) {
-      st = gsap.to(innerRef.current, {
-        yPercent: -14,
-        opacity: 0.2,
-        ease: "none",
-        scrollTrigger: { trigger: wrap, start: "top top", end: "bottom top", scrub: true },
-      });
+    const onVis = () => syncFluid();
+    document.addEventListener("visibilitychange", onVis);
+
+    const ro = new ResizeObserver(() => fluid?.resize());
+    ro.observe(wrap);
+
+    if (reduced) {
+      wrap.removeAttribute("data-hero-hidden");
+      wrap.classList.add("hero-entered");
+      return () => {
+        disposed = true;
+        io.disconnect();
+        ro.disconnect();
+        document.removeEventListener("visibilitychange", onVis);
+        fluid?.dispose();
+      };
     }
+
+    let entranceTl: gsap.core.Timeline | undefined;
+    const playEntrance = () => {
+      wrap.removeAttribute("data-hero-hidden");
+      entranceTl = gsap.timeline({
+        onComplete: () => {
+          wrap.classList.add("hero-entered");
+        },
+      });
+
+      entranceTl
+        .fromTo(
+          nameChars,
+          { yPercent: 115, autoAlpha: 0 },
+          { yPercent: 0, autoAlpha: 1, duration: 1.05, ease: "expo.out", stagger: 0.045 },
+          0.1,
+        )
+        .fromTo(
+          wrap.querySelectorAll("[data-hero-intro]"),
+          { y: 20, autoAlpha: 0 },
+          {
+            y: 0,
+            autoAlpha: 1,
+            duration: 0.9,
+            ease: "expo.out",
+            stagger: 0.08,
+            clearProps: "transform,opacity,visibility",
+          },
+          0.18,
+        )
+        .fromTo(
+          roleChars,
+          { yPercent: 110, autoAlpha: 0 },
+          { yPercent: 0, autoAlpha: 1, duration: 1.0, ease: "expo.out", stagger: 0.032 },
+          0.26,
+        );
+    };
+
+    const onReady = () => playEntrance();
+    if (window.__pfReady) playEntrance();
+    else window.addEventListener("pf:ready", onReady, { once: true });
+
+    const finePointer = window.matchMedia("(pointer: fine)").matches;
+    const mainX = nameMainRef.current ? gsap.quickTo(nameMainRef.current, "x", { duration: 0.65, ease: "power3.out" }) : null;
+    const mainY = nameMainRef.current ? gsap.quickTo(nameMainRef.current, "y", { duration: 0.65, ease: "power3.out" }) : null;
+
+    const charQuicks = nameChars.map((el) => ({
+      el,
+      y: gsap.quickTo(el, "y", { duration: 0.42, ease: "power3.out" }),
+      scaleX: gsap.quickTo(el, "scaleX", { duration: 0.42, ease: "power3.out" }),
+      scaleY: gsap.quickTo(el, "scaleY", { duration: 0.42, ease: "power3.out" }),
+      rot: gsap.quickTo(el, "rotation", { duration: 0.48, ease: "power3.out" }),
+    }));
+
+    let lettersActive = false;
+    const resetLetters = () => {
+      if (!lettersActive) return;
+      lettersActive = false;
+      charQuicks.forEach(({ y, scaleX, scaleY, rot }) => {
+        y(0);
+        scaleX(1);
+        scaleY(1);
+        rot(0);
+      });
+    };
+
+    const onMove = (e: PointerEvent) => {
+      fluid?.setPointer(e.clientX, e.clientY);
+      if (!finePointer) return;
+
+      const nx = (e.clientX / window.innerWidth) * 2 - 1;
+      const ny = (e.clientY / window.innerHeight) * 2 - 1;
+
+      mainX?.(nx * 7);
+      mainY?.(ny * 4);
+
+      if (nameMainRef.current && wrap.classList.contains("hero-entered")) {
+        const mr = nameMainRef.current.getBoundingClientRect();
+        const verticalDist = Math.abs(e.clientY - (mr.top + mr.height * 0.5));
+        if (verticalDist < mr.height * 1.6) {
+          lettersActive = true;
+          const spread = Math.max(120, mr.width * 0.2);
+          charQuicks.forEach(({ el, y, scaleX, scaleY, rot }) => {
+            const cr = el.getBoundingClientRect();
+            const dx = e.clientX - (cr.left + cr.width * 0.5);
+            const w = Math.exp(-(dx * dx) / (spread * spread));
+            const s = 1 + 0.075 * w;
+            y(-12 * w);
+            scaleX(s);
+            scaleY(s);
+            rot(Math.max(-4, Math.min(4, (dx / 65) * w * 2.8)));
+          });
+        } else {
+          resetLetters();
+        }
+      }
+    };
+
+    const onLeave = () => {
+      fluid?.clearPointer();
+      mainX?.(0);
+      mainY?.(0);
+      resetLetters();
+    };
+
+    wrap.addEventListener("pointerdown", onMove, { passive: true });
+    wrap.addEventListener("pointermove", onMove, { passive: true });
+    wrap.addEventListener("pointerleave", onLeave);
+    wrap.addEventListener("pointercancel", onLeave);
 
     return () => {
       disposed = true;
+      window.removeEventListener("pf:ready", onReady);
+      wrap.removeEventListener("pointerdown", onMove);
+      wrap.removeEventListener("pointermove", onMove);
+      wrap.removeEventListener("pointerleave", onLeave);
+      wrap.removeEventListener("pointercancel", onLeave);
+      document.removeEventListener("visibilitychange", onVis);
       io.disconnect();
       ro.disconnect();
-      document.removeEventListener("visibilitychange", onVis);
-      window.removeEventListener("pointermove", onMove);
-      st?.scrollTrigger?.kill();
-      st?.kill();
-      handle?.dispose();
+      entranceTl?.kill();
+      fluid?.dispose();
     };
   }, []);
 
+  const nameLetters = HERO.name.toUpperCase().split("");
+  const roleLetters = HERO.role.toUpperCase().split("");
+
   return (
-    <section className="hero" ref={wrapRef} aria-labelledby="hero-title">
-      <div className="hero-poster" aria-hidden="true" />
-      <canvas className="hero-canvas" ref={canvasRef} aria-hidden="true" />
-      <div className="hero-shade" aria-hidden="true" />
-      <div className="hero-top mk">
-        <span className="mk-row">
-          {PROFILE.name} · CS student · Udgir, IN
-        </span>
-        <span>Web development · Machine learning</span>
-      </div>
-      <div className="wrap hero-inner" ref={innerRef}>
-        <Split as="h1" id="hero-title" text={HERO.headline} accentFrom={HERO.accentFrom} trigger="ready" className="d-xl hero-title" stagger={0.08} />
-        <div className="hero-foot">
-          <div>
-            <p className="t-body" data-fade="intro" data-delay="0.5">
+    <section className="hero" ref={wrapRef} aria-labelledby="hero-title" data-hero-hidden="">
+      <div className="hero-ambient" aria-hidden="true" />
+      <div className="hero-fallback-splash" aria-hidden="true" />
+      <canvas className="hero-fluid-canvas" ref={canvasRef} aria-hidden="true" />
+
+      <div className="wrap hero-inner">
+        <div className="hero-top-grid">
+          <div className="hero-intro">
+            <div className="hero-greeting" data-hero-intro="">
+              <span className="hero-greeting-blend">{HERO.greeting}</span>
+              <svg
+                className="hero-monogram"
+                viewBox="0 0 62 56"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M2 54L27 2H37L59 54H48L32.5 14.5L13 54H2Z"
+                  fill="var(--c-accent)"
+                />
+              </svg>
+              <span className="sr-only">{HERO.monogram}</span>
+            </div>
+            <p className="hero-lead" data-hero-intro="">
               {HERO.lead}
             </p>
-            <div className="hero-actions" data-fade="intro" data-delay="0.65">
-              <Btn href="#work" variant="accent">
-                See the work
-              </Btn>
-              <Btn href="/contact" variant="ghost">
-                Get in touch
-              </Btn>
-            </div>
           </div>
-          <div className="hero-km" data-fade="intro" data-delay="0.8">
-            <strong>
-              <span ref={kmRef}>0.00</span> <em>km</em>
-            </strong>
-            <span className="mk">ridden while you read</span>
+
+          <div className="hero-right-col" data-hero-intro="">
+            <span className="hero-meta mk">{HERO.meta}</span>
+            <a href={HERO.cta.href} className="btn hero-cta" data-magnetic="">
+              {HERO.cta.label}
+              <span className="btn-ico">
+                <Arrow size={14} dir="ne" />
+              </span>
+            </a>
           </div>
+        </div>
+
+        <h1
+          id="hero-title"
+          className="hero-centerpiece"
+          aria-label={`${HERO.name} — ${HERO.role}`}
+        >
+          <span className="hero-name-main" ref={nameMainRef} aria-hidden="true">
+            {nameLetters.map((char, idx) => (
+              <span className="hero-char-clip" key={idx}>
+                <span className="hero-name-char">{char}</span>
+              </span>
+            ))}
+          </span>
+        </h1>
+
+        <div className="hero-role" aria-hidden="true">
+          {roleLetters.map((char, idx) => {
+            const isAccent = idx >= HERO.roleAccentFrom;
+            return (
+              <span className={`hero-char-clip${isAccent ? " is-accent" : " is-blend"}`} key={idx}>
+                <span className={`hero-role-char${isAccent ? " accent" : ""}`}>
+                  {char}
+                </span>
+              </span>
+            );
+          })}
         </div>
       </div>
     </section>

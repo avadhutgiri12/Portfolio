@@ -35,7 +35,7 @@ export default function GithubStats() {
       {days.length > 0 && (
         <div className="mt-m" aria-label="Contributions over the last 26 weeks" style={{ display: "grid", gridTemplateColumns: `repeat(${Math.ceil(days.length / 7)}, 1fr)`, gridTemplateRows: "repeat(7, 1fr)", gridAutoFlow: "column", gap: 4 }}>
           {days.map((x, i) => (
-            <i key={i} style={{ aspectRatio: "1", borderRadius: 3, background: x.contributionCount ? `rgba(255,190,56,${0.25 + 0.75 * (x.contributionCount / max)})` : "rgba(241,235,223,0.06)" }} />
+            <i key={i} style={{ aspectRatio: "1", borderRadius: 3, background: x.contributionCount ? `rgba(107,140,255,${0.25 + 0.75 * (x.contributionCount / max)})` : "rgba(243,245,248,0.06)" }} />
           ))}
         </div>
       )}

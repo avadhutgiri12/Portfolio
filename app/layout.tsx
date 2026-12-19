@@ -1,10 +1,16 @@
 import type { Metadata } from "next";
-import { Bebas_Neue, JetBrains_Mono, Lexend } from "next/font/google";
+import { Bebas_Neue, JetBrains_Mono, Lexend, Unbounded } from "next/font/google";
 import "./site.css";
 
 const bebasNeue = Bebas_Neue({
   variable: "--font-bebas-neue",
   weight: "400",
+  subsets: ["latin"],
+});
+
+const wide = Unbounded({
+  variable: "--font-wide",
+  weight: ["600", "700", "800", "900"],
   subsets: ["latin"],
 });
 
@@ -114,7 +120,7 @@ export const metadata: Metadata = {
   category: "technology",
   classification: "Portfolio",
   other: {
-    "theme-color": "#0f0e0c",
+    "theme-color": "#090b0f",
     "color-scheme": "dark",
   },
 };
@@ -187,7 +193,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
         />
       </head>
-      <body className={`${bebasNeue.variable} ${xmind.variable} ${jet.variable}`} style={{ margin: 0, background: "#0f0e0c" }}>
+      <body className={`${bebasNeue.variable} ${wide.variable} ${xmind.variable} ${jet.variable}`} style={{ margin: 0, background: "#090b0f" }}>
         {children}
       </body>
     </html>
