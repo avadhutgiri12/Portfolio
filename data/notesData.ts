@@ -143,6 +143,15 @@ export const NOTES: Note[] = [
     downloadUrl: "/notes/Free-Claude-Code-Setup-Guide.pdf",
     date: "2026-12-05",
   },
+  {
+    slug: "techie-addy-newtab",
+    tag: "Extension",
+    title: "techie.addy New Tab Chrome Extension",
+    description:
+      "A personal Manifest V3 Chrome new tab dashboard built with Vite, React, TypeScript, and Tailwind CSS. Unzip and load the dist folder in chrome://extensions with Developer mode enabled.",
+    downloadUrl: "/notes/techie-addy-newtab.zip",
+    date: "2026-12-22",
+  },
 ];
 
 export const notesSeries = {

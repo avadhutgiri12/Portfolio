@@ -222,7 +222,7 @@ export default function Hero() {
               >
                 <path
                   d="M2 54L27 2H37L59 54H48L32.5 14.5L13 54H2Z"
-                  fill="var(--c-accent)"
+                  fill="#6b8cff"
                 />
               </svg>
               <span className="sr-only">{HERO.monogram}</span>

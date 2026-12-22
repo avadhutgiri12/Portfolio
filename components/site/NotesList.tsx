@@ -38,7 +38,7 @@ export default function NotesList({ notes }: { notes: Note[] }) {
                 <h3>{n.title}</h3>
                 <div className="note-tags">
                   <span className="chip">{n.tag}</span>
-                  <span className="chip">PDF · Free</span>
+                  <span className="chip">{n.downloadUrl.toLowerCase().endsWith(".zip") ? "ZIP" : "PDF"} · Free</span>
                 </div>
               </div>
               <div>

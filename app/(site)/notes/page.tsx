@@ -19,7 +19,7 @@ export default function NotesPage() {
   return (
     <>
       <PageHead
-        marker={`@techie.addy · ${NOTES.length} free PDFs`}
+        marker={`@techie.addy · ${NOTES.length} free resources`}
         title="Free notes for builders"
         accentFrom={2}
         lead={notesSeries.line}

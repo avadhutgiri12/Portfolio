@@ -14,7 +14,7 @@
   --c-ink-3: #1a1f29;
   --c-paper: #f3f5f8;
   --c-paper-2: #e6e9ef;
-  --c-accent: #6b8cff;
+  --c-accent: #ffbe38;
   --c-on-ink: #f3f5f8;
   --c-on-ink-2: rgba(243, 245, 248, 0.62);
   --c-on-ink-3: rgba(243, 245, 248, 0.38);
@@ -629,7 +629,7 @@ body,
   pointer-events: none;
   z-index: 0;
   background:
-    radial-gradient(48% 42% at 50% 50%, rgba(107, 140, 255, 0.09), transparent 72%),
+    radial-gradient(48% 42% at 50% 50%, rgba(255, 190, 56, 0.09), transparent 72%),
     linear-gradient(180deg, rgba(9, 11, 15, 0.35) 0%, rgba(9, 11, 15, 0) 24%, rgba(9, 11, 15, 0.55) 100%);
 }
 .hero-fallback-splash {
@@ -790,7 +790,7 @@ body,
 .hero-char-clip.is-accent {
   position: relative;
   z-index: 4;
-  color: var(--c-accent);
+  color: #6b8cff;
 }
 .hero-name-char,
 .hero-role-char {
@@ -1107,7 +1107,7 @@ body,
   transition: box-shadow 0.4s;
 }
 .acard:hover {
-  box-shadow: inset 0 0 0 1px rgba(107, 140, 255, 0.6);
+  box-shadow: inset 0 0 0 1px rgba(255, 190, 56, 0.6);
 }
 .acard-media {
   aspect-ratio: 16 / 9;
