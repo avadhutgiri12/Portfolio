@@ -262,7 +262,36 @@ export const CASE_STUDIES: CaseStudy[] = PROJECT_DATA.map((p) => {
 // Home order: the flagship first.
 export const FEATURED = ["02", "01", "03"].map((id) => CASE_STUDIES.find((c) => c.id === id)!);
 
-export const ALSO_SHIPPED = [
+export const ALSO_SHIPPED: {
+  title: string;
+  kind: string;
+  body: string;
+  image: string;
+  art?: "clips" | "studio";
+  live: string;
+  liveLabel?: string;
+  repo: string;
+  tags: string[];
+}[] = [
+  {
+    title: "Lazy",
+    kind: "Windows desktop assistant",
+    body: "Control Windows apps, real Chrome or Edge, and multi-step tasks by voice or text. Local Whisper speech-to-text, C# UI Automation, and it builds .docx and .pptx files for you. Free and open source.",
+    image: "/images/lazy.webp",
+    live: "https://avadhutgiri12.github.io/Lazy/",
+    repo: "https://github.com/avadhutgiri12/Lazy",
+    tags: ["Electron", "C# UI Automation", "Whisper", "Windows"],
+  },
+  {
+    title: "Addy Studio",
+    kind: "Camera & teleprompter studio",
+    body: "A creator studio for web and Android that records 16:9 and 9:16 video at 1080p 30fps, with a floating teleprompter that never shows in the export, live colour filters and a clip bin for takes.",
+    image: "",
+    art: "studio",
+    live: "",
+    repo: "https://github.com/avadhutgiri12/addy-studio",
+    tags: ["React", "Vite", "Canvas 2D", "Capacitor"],
+  },
   {
     title: "HireCraft",
     kind: "ATS resume builder",
@@ -277,6 +306,7 @@ export const ALSO_SHIPPED = [
     kind: "AI gameplay clipper",
     body: "A local-first tool that finds the best moments in gameplay footage and cuts them into clips. Open source under MIT.",
     image: "",
+    art: "clips",
     live: "",
     repo: "https://github.com/avadhutgiri12/Addy_clips",
     tags: ["FastAPI", "FFmpeg", "Gemini", "Docker"],
