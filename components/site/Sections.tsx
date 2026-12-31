@@ -74,6 +74,16 @@ export function AlsoShipped() {
             <div className="acard-media">
               {p.image ? (
                 <Image src={p.image} alt={`${p.title} screenshot`} fill sizes="(max-width: 760px) 100vw, 50vw" />
+              ) : p.art === "studio" ? (
+                <div className="clips-art studio-art" aria-hidden="true">
+                  <div className="clips-word">
+                    Studio<span>.</span>
+                  </div>
+                  <div className="studio-frames">
+                    <span className="sf sf--wide">16:9</span>
+                    <span className="sf sf--tall">9:16</span>
+                  </div>
+                </div>
               ) : (
                 <div className="clips-art" aria-hidden="true">
                   <div className="clips-word">
