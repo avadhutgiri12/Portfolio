@@ -1,47 +1,33 @@
-import Hero from "@/components/site/Hero";
-import WorkStack from "@/components/site/WorkStack";
-import ContactSection from "@/components/site/Contact";
-import { About, AlsoShipped, SectionHead, Services } from "@/components/site/Sections";
+import { Suspense } from "react";
+import RoomExperience from "@/components/room/RoomExperience";
 
 export const metadata = {
-  title: { absolute: "Avadhut Giri — ML Engineer & Full-Stack Developer" },
+  title: { absolute: "Avadhut Giri — A Room Full Of Ideas" },
   description:
-    "Avadhut Giri builds web apps and machine learning that ship: CareSight AI real-time fall detection, the HomeWorth house-price model, LibraryHub and HireCraft.",
+    "Explore Avadhut Giri's interactive 3D Three.js portfolio room: CareSight AI, HomeWorth, LibraryHub, journey timeline, story book, free notes, and Link Quest.",
   alternates: { canonical: "https://avadhutgiri.in" },
   openGraph: {
     type: "website",
     url: "https://avadhutgiri.in",
-    title: "Avadhut Giri — ML Engineer & Full-Stack Developer",
-    description: "Web apps and machine learning that actually ship.",
+    title: "Avadhut Giri — A Room Full Of Ideas",
+    description: "Interactive 3D Three.js portfolio room — web apps and machine learning that ship.",
     siteName: "Avadhut Giri",
-    images: [{ url: "https://avadhutgiri.in/og-image.png", width: 1200, height: 630, alt: "Avadhut Giri portfolio" }],
+    images: [{ url: "https://avadhutgiri.in/og-image.png", width: 1200, height: 630, alt: "Avadhut Giri 3D portfolio room" }],
   },
   twitter: {
     card: "summary_large_image",
     site: "@techieaddyy",
     creator: "@techieaddyy",
-    title: "Avadhut Giri — ML Engineer & Full-Stack Developer",
-    description: "Web apps and machine learning that actually ship.",
+    title: "Avadhut Giri — A Room Full Of Ideas",
+    description: "Interactive 3D Three.js portfolio room — web apps and machine learning that ship.",
     images: ["https://avadhutgiri.in/og-image.png"],
   },
 };
 
 export default function Home() {
   return (
-    <>
-      <Hero />
-      <About />
-      <section className="sec" id="work" aria-label="Selected work">
-        <div className="wrap">
-          <SectionHead marker="02 — Selected work" title="Three case studies, all live" accentFrom={3} />
-        </div>
-        <WorkStack />
-        <div className="wrap">
-          <AlsoShipped />
-        </div>
-      </section>
-      <Services />
-      <ContactSection />
-    </>
+    <Suspense fallback={<div style={{ position: "fixed", inset: 0, background: "#070a1c" }} />}>
+      <RoomExperience />
+    </Suspense>
   );
 }

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import { Bebas_Neue, JetBrains_Mono, Lexend, Unbounded } from "next/font/google";
+import { Bebas_Neue, JetBrains_Mono, Lexend, Newsreader, Unbounded } from "next/font/google";
 import "./site.css";
+import "./room.css";
 
 const bebasNeue = Bebas_Neue({
   variable: "--font-bebas-neue",
@@ -26,6 +27,13 @@ const xmind = Lexend({
 const jet = JetBrains_Mono({
   variable: "--font-jet",
   subsets: ["latin"],
+});
+
+// Warm editorial serif for the "About me" flipbook and desk letters
+const newsreader = Newsreader({
+  variable: "--font-serif",
+  subsets: ["latin"],
+  style: ["normal", "italic"],
 });
 
 // Runs before paint: skip the intro if it already played this session,
@@ -193,7 +201,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
         />
       </head>
-      <body className={`${bebasNeue.variable} ${wide.variable} ${xmind.variable} ${jet.variable}`} style={{ margin: 0, background: "#090b0f" }}>
+      <body className={`${bebasNeue.variable} ${wide.variable} ${xmind.variable} ${jet.variable} ${newsreader.variable}`} style={{ margin: 0, background: "#070a1c" }}>
         {children}
       </body>
     </html>
